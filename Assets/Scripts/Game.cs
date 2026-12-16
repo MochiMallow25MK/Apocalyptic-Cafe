@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 public class Game : MonoBehaviour
 {
     public static Game I;
+    public static bool canvasHud;
+    public static System.Action<string> OnToast;
     public int rep = 50, winAt = 10, carry = 3;
     [HideInInspector] public int coins, served, kills, beans, fruits;
     [HideInInspector] public bool over, won, didHarvest, didServe;
@@ -17,7 +19,7 @@ public class Game : MonoBehaviour
     public static readonly int[] NeedBean = { 1, 0, 1 }, NeedFruit = { 0, 1, 1 }, Price = { 4, 4, 9 };
 
     void Awake() { I = this; }
-    public void Say(string m) { toast = m; toastT = 2.5f; }
+    public void Say(string m) { toast = m; toastT = 2.5f; if (OnToast != null) OnToast(m); }
     public void Rep(int d, string m = null) { rep = Mathf.Clamp(rep + d, 0, 100); if (m != null) Say(m); }
     public bool CanServe(int o) { return beans >= NeedBean[o] && fruits >= NeedFruit[o]; }
     public void Serve(int o) { beans -= NeedBean[o]; fruits -= NeedFruit[o]; coins += Price[o]; served++; Rep(10); }
@@ -53,6 +55,7 @@ public class Game : MonoBehaviour
 
     void OnGUI()
     {
+        if (canvasHud) return;
         if (Event.current.type != EventType.Repaint) return;
         fs = Mathf.Max(14, Screen.height / 36);
         if (mid == null) mid = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
