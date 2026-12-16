@@ -76,4 +76,4 @@ All visuals are Unity primitive shapes (cubes, spheres, capsules) with simple co
 - All code and primitive-shape visuals in this repository were created by our team.
 - Design framework: Hunicke, R., LeBlanc, M., and Zubek, R. (2004). *MDA: A Formal Approach to Game Design and Game Research.*
 - Inspiration (ideas only, nothing copied): Overcooked, Plants vs. Zombies, Stardew Valley, Cook, Serve, Delicious!
-- Third-party assets: None yet. 
+- (Bungee by David Jonathan Ross, Nunito by Vernon Adams, both SIL Open Font License).
