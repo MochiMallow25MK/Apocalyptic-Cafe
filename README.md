@@ -1,4 +1,4 @@
-# Apocalyptic Cafe (Midterm Project Milestone)
+# Apocalyptic Cafe 
 
 > Run a tiny cafe at the end of the world: grow coffee beans and fruit, serve hungry survivors, and shoot the zombies that scare your customers away.
 
