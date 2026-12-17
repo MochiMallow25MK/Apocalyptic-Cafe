@@ -2537,11 +2537,18 @@ MonoBehaviour:
   - {fileID: 261073635}
   - {fileID: 822439581}
   - {fileID: 1388730803}
-  firstCustomer: 5
-  customerEvery: 11
-  firstZombie: 25
-  zombieEvery: 14
-  zombieMin: 6
+  firstCustomer: 4.5
+  customerEvery: 10.5
+  customerPatience: 36
+  coffeeChance: 0.45
+  juiceChance: 0.3
+  firstZombie: 24
+  zombieEvery: 15
+  zombieMin: 8
+  zombieWaveStep: 1
+  zombieSpeed: 1.5
+  zombieHp: 3
+  zombieRepDamage: 2
 --- !u!114 &1765607979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2554,6 +2561,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcc0fdc2da95f774eaeeda06c2efe2f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game
+  levelNumber: 1
+  levelTitle: Day 1 - Opening Shift
   rep: 50
   winAt: 10
   carry: 3

@@ -5,7 +5,7 @@ public class Zombie : MonoBehaviour
 {
     public static List<Zombie> All = new List<Zombie>();
     [HideInInspector] public Transform target;     // set by Spawner (the counter)
-    public int hp = 3;
+    public int hp = 3, repDamage = 2;
     public float speed = 1.6f, reach = 3f;
     float tick;
     Renderer r;
@@ -28,14 +28,14 @@ public class Zombie : MonoBehaviour
         else if ((tick += Time.deltaTime) >= 1f)
         {
             tick = 0f;
-            Game.I.Rep(-2, "Zombies are scaring customers!");
+            Game.I.Rep(-repDamage, "Zombies are scaring customers!");
         }
     }
 
-    public void Hit()
+    public void Hit(int damage = 1)
     {
         if (hp <= 0) return;
-        hp--;
+        hp -= damage;
         r.material.color = Color.white;
         if (hp <= 0) { Game.I.kills++; Game.I.Say("Zombie down!"); Destroy(gameObject); }
     }

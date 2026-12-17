@@ -9,11 +9,21 @@ public class Station : MonoBehaviour
     public Kind kind;
     public float growTime = 6f, range = 1.8f;
     public Transform crop;                 // the child sphere (plots only)
-    float timer;
+    float timer, baseGrowTime;
 
+    void Awake() { baseGrowTime = growTime; }
     void OnEnable() { All.Add(this); timer = growTime; }   // plots start ripe
     void OnDisable() { All.Remove(this); }
+    void Start() { ApplyUpgrade(GameProgress.PlantLevel); timer = growTime; }
     bool Ready { get { return timer >= growTime; } }
+
+    public void ApplyUpgrade(int plantLevel)
+    {
+        if (kind == Kind.Counter) return;
+        float progress = growTime > 0.01f ? timer / growTime : 1f;
+        growTime = baseGrowTime * GameProgress.GetPlantGrowMultiplier(plantLevel);
+        timer = Mathf.Min(growTime, progress * growTime);
+    }
 
     public string Label
     {
@@ -35,7 +45,7 @@ public class Station : MonoBehaviour
 
     void Update()
     {
-        if (kind == Kind.Counter || Game.I.over) return;
+        if (kind == Kind.Counter || Game.I == null || Game.I.over) return;
         timer = Mathf.Min(timer + Time.deltaTime, growTime);
         float s = Mathf.Lerp(0.2f, 0.9f, timer / growTime);                 // crop grows
         float bob = Ready ? Mathf.Sin(Time.time * 5f) * 0.08f : 0f;         // ripe crop bobs

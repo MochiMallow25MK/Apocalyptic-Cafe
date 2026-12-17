@@ -2,10 +2,21 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    public static Player I;
     public float speed = 6f, fireRate = 0.35f;
     public GameObject bulletPrefab;
+    [HideInInspector] public int bulletDamage = 1;
     Vector3 face = Vector3.forward;
-    float nextShot;
+    float nextShot, baseFireRate;
+
+    void Awake() { I = this; baseFireRate = fireRate; }
+    void Start() { ApplyUpgrade(GameProgress.WeaponLevel); }
+
+    public void ApplyUpgrade(int weaponLevel)
+    {
+        fireRate = baseFireRate * GameProgress.GetFireRateMultiplier(weaponLevel);
+        bulletDamage = GameProgress.GetBulletDamage(weaponLevel);
+    }
 
     void Update()
     {
@@ -34,8 +45,9 @@ public class Player : MonoBehaviour
         if (Keys.Fire && Time.time >= nextShot)
         {
             nextShot = Time.time + fireRate;
-            GameObject b = Instantiate(bulletPrefab, transform.position + face * 0.9f, Quaternion.identity);
-            b.GetComponent<Bullet>().dir = face;
+            Bullet b = Instantiate(bulletPrefab, transform.position + face * 0.9f, Quaternion.identity).GetComponent<Bullet>();
+            b.dir = face;
+            b.damage = bulletDamage;
         }
     }
 }
