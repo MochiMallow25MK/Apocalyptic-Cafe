@@ -1,79 +1,78 @@
-# Apocalyptic Cafe (Midterm Project Milestone)
+# Apocalyptic Cafe - Final Game (all 5 parts)
 
-> Run a tiny cafe at the end of the world: grow coffee beans and fruit, serve hungry survivors, and shoot the zombies that scare your customers away.
+A cafe simulator at the end of the world: farm coffee beans and fruit, serve survivors, shoot the zombies that
+scare customers away. 5 days, an upgrade shop, 3 zombie types, music, sound effects, particles and animation.
 
-**Course:** [Game Design & Development / DMVR504] | **Instructor:** [Dr. Arafa Taher] | **Engine:** Unity 6 | **Platform:** PC (keyboard)
+**Controls:** WASD move | E interact (harvest / serve) | SPACE shoot | Esc pause | R restart level
 
-**Team:** Mohamed Zouhir Kazan, Nadeen Ahmed, Malak Ahmed, Umar Amin Tolba, Mahmoud Hesham Abdelraheim
+## Setup (about 5 minutes)
 
-## How to run
-1. Install Unity Hub and Unity 6 (2022.3 LTS or newer should also work).
-2. Clone or download this repository.
-3. In Unity Hub choose **Add > Add project from disk** and select the project folder.
-4. Open the project, then open the scene `Assets/Scenes/ApocalypticCafe`.
-5. Press **Play** and click once inside the Game window so it receives keyboard input.
+### Option A - new project (recommended for a first test)
+1. Unity Hub > **New project** > 3D template (URP or Built-in) with **Unity 6** (2022.3 LTS or newer also works).
+2. Menu **Window > TextMeshPro > Import TMP Essential Resources > Import**.
+3. Copy the **Assets** folder from this package into the new project folder (merge, overwrite if asked). Wait for compiling to finish. The Console must show **no red errors**.
+4. Click the new top menu **Cafe > Build Everything (one click)** and confirm. Wait for the progress bar.
+5. The **MainMenu** scene opens. Press **Play**.
 
-If Unity cannot be opened, watch the demo video linked above.
+### Option B - your existing team project
+1. Delete the OLD folders: `Assets/Scripts`, `Assets/UI`, `Assets/UI 1`, `Assets/UI 2`, `Assets/Editor` (they contain earlier versions of the same scripts), and any old gameplay scene that shows "Missing script".
+   Keep `Assets/TextMesh Pro`.
+2. Copy this package's `Assets` folder in, wait for compiling, then run **Cafe > Build Everything** as in steps 4-5 above.
 
-## Goal
-- **Win:** serve **10** customers.
-- **Lose:** cafe reputation drops to **0**.
-- Reputation goes **up** when you serve a customer. It goes **down** when a customer leaves angry or while zombies are attacking the cafe.
+Run the builder again at any time to regenerate the materials, prefabs, animations, effects and scenes.
 
-## Controls
-| Key | Action |
+## What gets built
+| Generated | Where |
 |---|---|
-| W A S D | Move |
-| E | Interact: harvest a ripe plant, or serve a customer at the counter |
-| SPACE (hold) | Shoot in the direction you are facing |
-| R | Restart |
+| 4 scenes: MainMenu, Gameplay, Win, Lose (added to Build Settings) | `Assets/Scenes` |
+| Materials (colours) | `Assets/Materials` |
+| Prefabs: Player, Customer, Zombie_Normal / Fast / Tank, Bullet, Plot_Coffee, Plot_Fruit, Counter, Tree, Rock, Crate, Tombstone, AudioManager, UICanvas, FloatingLabel, 4 particle effects | `Assets/Prefabs` |
+| Animator controllers + animation clips (Walker, Zombie, Crop) | `Assets/Animation` |
+| TextMeshPro font assets (Heading_SDF, Body_SDF) | `Assets/Fonts` |
 
 ## How to play
-1. Walk to a **coffee plant (brown)** or **fruit plant (red)** and press **E** to harvest. You can carry up to 3 beans and 3 fruit.
-2. Read the customers' order labels above their heads:
-   - Coffee = 1 bean ($4)
-   - Fruit Juice = 1 fruit ($4)
-   - Fruit Latte = 1 bean + 1 fruit ($9)
-3. Go to the **counter** and press **E**. A customer's label turns **green** when you are carrying what they ordered.
-4. After about 25 seconds zombies appear and walk to the cafe. Face them and hold **SPACE** (3 hits to kill). Each zombie at the cafe drains reputation until you shoot it.
+1. Harvest coffee beans (brown plants) and fruit (red plants) with **E**. Carry limit starts at 3.
+2. Customers show their order: Coffee = 1 bean ($4), Fruit Juice = 1 fruit ($4), Fruit Latte = 1 bean + 1 fruit ($9).
+   Their label turns **green** when you can serve them. Press **E** at the counter.
+3. Zombies drain reputation while they stand at the cafe. Face them and hold **SPACE**.
+4. Serve enough customers before reputation hits 0 or the day timer runs out. Spend coins in the **Upgrade Shop** between days.
 
-## Game design summary
-- **Genre:** top-down cafe / time-management with light survival defense
-- **Hook:** farming, serving and defending all compete for the same limited time
-- **Core loop:** harvest, carry, serve, get rewarded, deal with zombies, repeat
-- **Design principles used:** clear goals and rules, meaningful choices, challenge and progression, feedback, pacing and onboarding
-- Full details (MDA analysis, diagrams, playtesting) are in the Game Design Document submitted with this project.
+| Day | Serve | Time | Customers every | Zombies start / every | Zombie mix |
+|---|---|---|---|---|---|
+| 1 | 6 | 3:00 | 12 s | 30 s / 16 s | Normal |
+| 2 | 8 | 3:20 | 11 s | 25 s / 14 s | + Fast |
+| 3 | 10 | 3:40 | 10 s | 20 s / 12 s | + Fast, Tank |
+| 4 | 12 | 4:00 | 9 s | 18 s / 11 s | more Fast, Tank |
+| 5 | 14 | 4:20 | 8 s | 15 s / 10 s | most Fast, Tank |
 
-## Project structure
-`Assets/Scripts` contains 8 scripts:
+Upgrades (3 levels each): **Faster Plants** (-15% regrow time per level), **Bigger Bag** (+1 carry per level), **Stronger Gun** (-15% cooldown per level, level 3 deals double damage).
+Zombies: **Normal** (3 HP), **Fast** (2 HP, quick), **Tank** (9 HP, slow, drains 4 reputation/s).
 
-| Script | Purpose |
+## Where each team part lives
+| Part | Files |
 |---|---|
-| `Game` | Rules (reputation, coins, inventory, win/lose) and the on-screen HUD |
-| `Player` | Movement, interaction and shooting |
-| `Station` | Farm plots and the counter (choose the Kind in the Inspector) |
-| `Customer` | Walks to a seat, waits with a patience timer, leaves happy or angry |
-| `Spawner` | Spawns customers and zombies on timers; zombie waves get faster |
-| `Zombie` | Walks to the counter and drains reputation |
-| `Bullet` | Projectile that damages zombies |
-| `Keys` | Keyboard input for both Unity input systems |
+| **1 Scenes + Game Manager** | `Game.cs` (GameState enum Menu/Playing/Paused/Won/Lost, pause, transitions), `Progress.cs` (SceneNames, data between scenes), scenes built by `Editor/Builder.cs` |
+| **2 UI + feedback** | `UI/Scripts/*` (UIBridge, UIHud, UIManager, UIResult, UIShop, UIShopRow, UIButtonFX, UIKeys), `Editor/UIBuilder.cs`, TextMeshPro fonts |
+| **3 Levels + shop logic** | `Progress.cs` (Levels, LevelData, upgrades), `Spawner.cs`, `Station.cs` (grow multiplier), `Player.cs` (fire rate), `Zombie.cs` stats |
+| **4 Physics + prefabs** | `Bullet.cs` (trigger collider + Rigidbody, `OnTriggerEnter`), 3 zombie prefabs, reusable prefabs built in `Editor/BuilderAssets.cs` |
+| **5 Audio + particles + animation** | `AudioManager.cs`, `FxManager.cs`, `Assets/Audio/*.wav`, `Assets/Models/*.obj`, animation + particle generation in `Editor/BuilderAssets.cs` |
 
-All visuals are Unity primitive shapes (cubes, spheres, capsules) with simple coloured materials.
+## Rebalancing without coding
+* Open `Assets/Scripts/Progress.cs` > `Levels.All`: every number per day (customers, patience, timers, zombie mix).
+* Upgrade prices: `Progress.UpgradeBaseCost`. Zombie stats: open a `Zombie_*` prefab and edit the Zombie component.
+* Volume: `AudioManager` prefab.
 
-## Implemented vs. planned
-| Feature | Status |
+## Replace the placeholder art/audio
+* Real low-poly models (for example free CC0 packs from Kenney.nl or Quaternius.com): import them, open a prefab (Player, Customer, Zombie_*), add the model under `Model` and untick the primitive meshes. Credit them in `LICENSES.txt`.
+* Audio: replace any `.wav` in `Assets/Audio` with a file of the same name.
+
+## Troubleshooting
+| Problem | Fix |
 |---|---|
-| Move, harvest, serve, shoot, restart | Implemented |
-| 3 order types, customer patience, reputation, coins | Implemented |
-| Zombie waves with rising difficulty, win/lose screens | Implemented |
-| HUD, floating labels, tutorial tips, feedback messages | Implemented |
-| Upgrade shop (faster plants, stronger weapon, bigger bag) | **Planned** |
-| Multiple days / levels and save system | **Planned** |
-| More zombie types, mouse aiming, ammo | **Planned** |
-| Final art, animation, sound and music | **Planned** |
-
-## Credits and references
-- All code and primitive-shape visuals in this repository were created by our team.
-- Design framework: Hunicke, R., LeBlanc, M., and Zubek, R. (2004). *MDA: A Formal Approach to Game Design and Game Research.*
-- Inspiration (ideas only, nothing copied): Overcooked, Plants vs. Zombies, Stardew Valley, Cook, Serve, Delicious!
-- (Bungee by David Jonathan Ross, Nunito by Vernon Adams, both SIL Open Font License).
+| No **Cafe** menu | Compile errors: fix the red Console errors, make sure old script folders were deleted (Option B). |
+| "TextMeshPro is not set up" | Window > TextMeshPro > Import TMP Essential Resources. |
+| Duplicate class errors (`Zombie`, `Customer`...) | Old scripts are still in the project: delete the old folders (Option B step 1). |
+| Pink objects | Materials were created for another render pipeline: run Cafe > Build Everything again. |
+| Buttons do nothing | Select the EventSystem and press "Replace with InputSystemUIInputModule". |
+| Text shows as squares | Delete `Assets/Fonts/Heading_SDF.asset` and `Body_SDF.asset` and run the builder again. |
+| Any other red error | Copy the exact Console text. |
